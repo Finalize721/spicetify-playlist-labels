@@ -129,6 +129,7 @@ const PlaylistOverflowButton: React.FC<PlaylistOverflowButtonProps> = ({
                 className="main-contextMenu-menuItemButton"
                 onClick={handlePlaylistClick(data)}
                 title={data.name}
+                data-playlist-painter-uri={data.isLikedTracks ? undefined : data.uri}
                 role="menuitem"
                 tabIndex={-1}
               >

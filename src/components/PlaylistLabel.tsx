@@ -112,6 +112,9 @@ export const PlaylistLabel: React.FC<PlaylistLabelProps> = ({
         className={CSS_CLASSES.TRACK_CONTAINER}
         style={{ cursor: "pointer" }}
         title={playlistData.name}
+        data-playlist-painter-uri={
+          playlistData.isLikedTracks ? undefined : playlistData.uri
+        }
         onClick={handleLabelClick}
         onContextMenu={handleContextMenu}
       >
