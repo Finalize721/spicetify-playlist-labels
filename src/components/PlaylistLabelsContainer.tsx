@@ -183,6 +183,7 @@ const PlaylistOverflowButton: React.FC<PlaylistOverflowButtonProps> = ({
           type="button"
           className={CSS_CLASSES.OVERFLOW_BUTTON}
           aria-label={tooltipLabel}
+          title={tooltipLabel}
           aria-expanded={isOpen}
           aria-haspopup="menu"
           onClick={handleButtonClick}
