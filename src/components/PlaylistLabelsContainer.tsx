@@ -174,23 +174,18 @@ const PlaylistOverflowButton: React.FC<PlaylistOverflowButtonProps> = ({
 
   return (
     <>
-      <Spicetify.ReactComponent.TooltipWrapper
-        label={tooltipLabel}
-        placement="top"
+      <button
+        ref={buttonRef}
+        type="button"
+        className={CSS_CLASSES.OVERFLOW_BUTTON}
+        aria-label={tooltipLabel}
+        title={tooltipLabel}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+        onClick={handleButtonClick}
       >
-        <button
-          ref={buttonRef}
-          type="button"
-          className={CSS_CLASSES.OVERFLOW_BUTTON}
-          aria-label={tooltipLabel}
-          title={tooltipLabel}
-          aria-expanded={isOpen}
-          aria-haspopup="menu"
-          onClick={handleButtonClick}
-        >
-          +{hiddenCount}
-        </button>
-      </Spicetify.ReactComponent.TooltipWrapper>
+        +{hiddenCount}
+      </button>
       {menu}
     </>
   );
