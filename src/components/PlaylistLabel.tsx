@@ -108,21 +108,17 @@ export const PlaylistLabel: React.FC<PlaylistLabelProps> = ({
 
   return (
     <>
-      <Spicetify.ReactComponent.TooltipWrapper
-        label={playlistData.name}
-        placement="top"
+      <div
+        className={CSS_CLASSES.TRACK_CONTAINER}
+        style={{ cursor: "pointer" }}
+        title={playlistData.name}
+        onClick={handleLabelClick}
+        onContextMenu={handleContextMenu}
       >
-        <div
-          className={CSS_CLASSES.TRACK_CONTAINER}
-          style={{ cursor: "pointer" }}
-          onClick={handleLabelClick}
-          onContextMenu={handleContextMenu}
-        >
-          {playlistData.image && (
-            <img src={playlistData.image} alt={playlistData.name} />
-          )}
-        </div>
-      </Spicetify.ReactComponent.TooltipWrapper>
+        {playlistData.image && (
+          <img src={playlistData.image} alt={playlistData.name} />
+        )}
+      </div>
       {contextMenu}
     </>
   );
